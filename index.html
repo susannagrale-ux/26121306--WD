@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="3 Stories Cafe in Civil Lines, Chandrapur — coffee, shakes, quick bites and seating for groups.">
+  <title>3 Stories Cafe — Chandrapur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f7f5;
+      --surface: #ffffff;
+      --text: #1c1e1d;
+      --subtext: #5b615e;
+      --accent: #2c5e3b;
+      --accent-hover: #21472c;
+      --border: #dfe3df;
+      --tag-bg: #eaf1ec;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1040px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .navbar {
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.3px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--subtext);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #eef1ee;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 44px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+      line-height: 1.15;
+      letter-spacing: -0.8px;
+      margin: 0 0 14px;
+    }
+
+    .hero p {
+      color: var(--subtext);
+      font-size: 1.02rem;
+      margin: 0 0 22px;
+      max-width: 500px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta {
+      margin-top: 18px;
+      font-size: 0.86rem;
+      color: var(--subtext);
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    /* Info Strip */
+    .info-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 48px;
+    }
+
+    .info-bar div strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 3px;
+    }
+
+    .info-bar div span {
+      font-size: 0.85rem;
+      color: var(--subtext);
+    }
+
+    /* Sections */
+    section {
+      padding: 28px 0 48px;
+    }
+
+    .sec-title {
+      margin-bottom: 22px;
+    }
+
+    .sec-title h2 {
+      font-size: 1.65rem;
+      letter-spacing: -0.4px;
+      margin: 0 0 6px;
+    }
+
+    .sec-title p {
+      margin: 0;
+      color: var(--subtext);
+      font-size: 0.95rem;
+    }
+
+    /* About */
+    .about-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .about-box h3 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+    }
+
+    .about-box p {
+      margin: 0 0 12px;
+      color: var(--subtext);
+      font-size: 0.95rem;
+    }
+
+    .about-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight-card {
+      background: var(--tag-bg);
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .highlight-card strong {
+      display: block;
+      color: var(--accent);
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .highlight-card p {
+      font-size: 0.88rem;
+      color: var(--text);
+      margin: 0;
+    }
+
+    /* Menu */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 7px;
+      font: 500 0.86rem "Plus Jakarta Sans", sans-serif;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .menu-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .menu-card h3 {
+      margin: 0 0 4px;
+      font-size: 0.98rem;
+    }
+
+    .menu-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--subtext);
+    }
+
+    .menu-price {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .small-note {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: var(--subtext);
+    }
+
+    /* Visit & Contact */
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .card h3 {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+    }
+
+    .visit-item {
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .visit-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .visit-item strong {
+      display: block;
+      font-size: 0.88rem;
+      margin-bottom: 2px;
+    }
+
+    .visit-item span {
+      font-size: 0.9rem;
+      color: var(--subtext);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font: 400 0.9rem "Plus Jakarta Sans", sans-serif;
+      background: var(--bg);
+    }
+
+    .form-status {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 0 32px;
+      font-size: 0.84rem;
+      color: var(--subtext);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer a {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .hero,
+      .about-box,
+      .visit-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .info-bar {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .menu-list {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-img {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container navbar">
+      <a href="#" class="logo">3 <span>Stories</span> Cafe</a>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#visit">Location</a>
+      </nav>
+      <a class="btn btn-outline" href="https://www.instagram.com/3stories___3/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="badge">Civil Lines, Chandrapur</span>
+        <h1>Good coffee, quick snacks, and space to hang out.</h1>
+        <p>Located on Ganesh Nagar Road, 3 Stories is an easy stop for cold coffee, Maggi, sandwiches, and catching up with friends after college or work.</p>
+        <div class="hero-btns">
+          <a href="#menu" class="btn">View Menu</a>
+          <a href="#visit" class="btn btn-outline">Timings & Address</a>
+        </div>
+        <div class="hero-meta">Open daily from 7:00 AM • Also available on Swiggy</div>
+      </div>
+      <img class="hero-img" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=80" alt="Coffee served at 3 Stories Cafe">
+    </section>
+
+    <div class="info-bar">
+      <div>
+        <strong>Pocket-Friendly Menu</strong>
+        <span>Most snacks and coffees sit between ₹90 and ₹180.</span>
+      </div>
+      <div>
+        <strong>Group Seating</strong>
+        <span>Works well for small birthday meetups or study breaks.</span>
+      </div>
+      <div>
+        <strong>Late Evening Hours</strong>
+        <span>Open till 11:00 PM on weekdays and 1:00 AM on Fri–Sat.</span>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="sec-title">
+        <h2>About the Cafe</h2>
+        <p>A casual neighbourhood spot in the middle of Chandrapur.</p>
+      </div>
+      <div class="about-box">
+        <div>
+          <h3>Built around everyday hangout plans</h3>
+          <p>Most people drop by 3 Stories for a quick caffeine break or an evening snack with friends. Instead of a complicated menu, the focus is on reliable favourites—cold coffee, thick shakes, grilled sandwiches, fries, and masala dosa.</p>
+          <p>Whether you're stopping in for 20 minutes or sitting down for an hour, the place keeps things simple and relaxed.</p>
+        </div>
+        <div class="highlight-card">
+          <strong>Planning a small meetup?</strong>
+          <p>If you're coming with a group for a birthday or casual get-together, you can DM on Instagram or drop a quick request below to check table availability.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="sec-title">
+        <h2>Popular on the Menu</h2>
+        <p>Filter by category to check common items and approximate prices.</p>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="Menu categories">
+        <button class="filter-btn active" data-cat="all">All Items</button>
+        <button class="filter-btn" data-cat="drinks">Coffee & Shakes</button>
+        <button class="filter-btn" data-cat="snacks">Snacks</button>
+        <button class="filter-btn" data-cat="desserts">Dessert</button>
+      </div>
+
+      <div class="menu-list" id="menuList">
+        <div class="menu-card" data-cat="drinks">
+          <div>
+            <h3>Classic Cold Coffee</h3>
+            <p>Blended chilled coffee, house favourite.</p>
+          </div>
+          <span class="menu-price">₹110</span>
+        </div>
+
+        <div class="menu-card" data-cat="drinks">
+          <div>
+            <h3>Hazelnut Cappuccino</h3>
+            <p>Hot espresso with steamed milk and hazelnut flavour.</p>
+          </div>
+          <span class="menu-price">₹130</span>
+        </div>
+
+        <div class="menu-card" data-cat="drinks">
+          <div>
+            <h3>Belgian Chocolate Shake</h3>
+            <p>Thick chocolate milkshake topped with cocoa.</p>
+          </div>
+          <span class="menu-price">₹160</span>
+        </div>
+
+        <div class="menu-card" data-cat="snacks">
+          <div>
+            <h3>Paneer Tikka Sandwich</h3>
+            <p>Toasted bread stuffed with spiced paneer, veggies, and cheese.</p>
+          </div>
+          <span class="menu-price">₹140</span>
+        </div>
+
+        <div class="menu-card" data-cat="snacks">
+          <div>
+            <h3>Peri Peri French Fries</h3>
+            <p>Salted fries tossed in peri-peri seasoning.</p>
+          </div>
+          <span class="menu-price">₹100</span>
+        </div>
+
+        <div class="menu-card" data-cat="snacks">
+          <div>
+            <h3>Masala Cheese Maggi</h3>
+            <p>Classic street-style masala Maggi loaded with cheese.</p>
+          </div>
+          <span class="menu-price">₹90</span>
+        </div>
+
+        <div class="menu-card" data-cat="snacks">
+          <div>
+            <h3>Crispy Masala Dosa</h3>
+            <p>Served hot with coconut chutney and sambar.</p>
+          </div>
+          <span class="menu-price">₹110</span>
+        </div>
+
+        <div class="menu-card" data-cat="desserts">
+          <div>
+            <h3>Sizzling Brownie</h3>
+            <p>Warm chocolate brownie served with vanilla ice cream.</p>
+          </div>
+          <span class="menu-price">₹180</span>
+        </div>
+      </div>
+
+      <p class="small-note">* Approx. prices listed for reference; check with the cafe or Swiggy for current availability.</p>
+    </section>
+
+    <section id="visit">
+      <div class="sec-title">
+        <h2>Visit or Enquire</h2>
+        <p>Find the location details or send a quick table query.</p>
+      </div>
+
+      <div class="visit-grid">
+        <div class="card">
+          <h3>Store Details</h3>
+          <div class="visit-item">
+            <strong>Address</strong>
+            <span>Ganesh Nagar Road, Civil Lines, Chandrapur, Maharashtra 442401</span>
+          </div>
+          <div class="visit-item">
+            <strong>Hours</strong>
+            <span>Sun–Thu: 7:00 AM – 11:00 PM<br>Fri–Sat: 7:00 AM – 1:00 AM</span>
+          </div>
+          <div class="visit-item">
+            <strong>Online Orders & Updates</strong>
+            <span>Available on Swiggy • Updates on <a href="https://www.instagram.com/3stories___3/" target="_blank" rel="noopener" style="color: var(--accent); font-weight: 600;">@3stories___3</a></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Quick Table / Group Query</h3>
+          <form id="queryForm">
+            <div class="form-group">
+              <label for="guestName">Your Name</label>
+              <input type="text" id="guestName" placeholder="e.g. Rohan" required>
+            </div>
+            <div class="form-group">
+              <label for="groupSize">Group Size</label>
+              <select id="groupSize">
+                <option value="2-3 people">2–3 people</option>
+                <option value="4-6 people">4–6 people</option>
+                <option value="6+ people (Birthday / Meetup)">6+ people (Birthday / Meetup)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="visitTime">Preferred Time</label>
